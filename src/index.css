@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans);
+    background-color: #f4f0e8;
+    color: #151821;
+    overflow: hidden;
+  }
+}
+
+/* Mobile resizable bottom sheet overlaid cleanly on the full-screen map */
+.sheet-panel {
+  height: var(--sheet-height, 56%);
+}
+
+@media (min-width: 768px) {
+  .sheet-panel {
+    height: calc(100% - 104px);
+  }
+}
+
+/* Subtle custom scrollbars for panels */
+.panel-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.panel-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.panel-scroll::-webkit-scrollbar-thumb {
+  background: #d5cfc4;
+  border-radius: 999px;
+}
+.panel-scroll::-webkit-scrollbar-thumb:hover {
+  background: #bbb3a5;
+}
+
+.soft-card {
+  background: #ffffff;
+  border: 1px solid #ece7de;
+  box-shadow: 0 6px 20px -10px rgba(21, 24, 33, 0.08), 0 1px 2px rgba(21, 24, 33, 0.03);
+}
+
+.cobalt-hero {
+  background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+  box-shadow: 0 12px 28px -12px rgba(29, 78, 216, 0.45);
+}

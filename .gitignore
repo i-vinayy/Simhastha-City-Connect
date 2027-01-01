@@ -1,0 +1,25 @@
+# Dependencies and build output
+node_modules/
+dist/
+
+# Secrets & environment variables
+.env
+.env.*
+
+# Host dotfiles and uploaded attachments (safe when running from home dir)
+.android/
+.gradle/
+.gemini/
+.npm/
+.bun/
+.config/
+.local/
+.bashrc
+.bash_logout
+.profile
+.gitconfig
+upload/
+
+# Logs & OS files
+*.log
+.DS_Store

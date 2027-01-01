@@ -1,0 +1,255 @@
+{
+  "entities": {
+    "MemberLocation": {
+      "title": "Member Location",
+      "description": "Voluntarily shared home, center, or volunteer location for Sahaj Yoga city coordination (no private phone/email stored here).",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the user who submitted this location.",
+          "maxLength": 128
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Name of the Sahaj Yogi, volunteer, or coordinator.",
+          "maxLength": 80
+        },
+        "role": {
+          "type": "string",
+          "description": "Coordination role: sahaj_yogi, volunteer, or coordinator.",
+          "pattern": "^(sahaj_yogi|volunteer|coordinator)$"
+        },
+        "locationType": {
+          "type": "string",
+          "description": "Type of pinned location: home, center, or hub.",
+          "pattern": "^(home|center|hub)$"
+        },
+        "cityKey": {
+          "type": "string",
+          "description": "Normalized lowercase city slug, e.g., ujjain-madhya-pradesh.",
+          "maxLength": 80,
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "cityName": {
+          "type": "string",
+          "description": "Display name of the city, e.g., Ujjain.",
+          "maxLength": 80
+        },
+        "stateName": {
+          "type": "string",
+          "description": "Optional state name, e.g., Madhya Pradesh.",
+          "maxLength": 80
+        },
+        "areaLabel": {
+          "type": "string",
+          "description": "Neighborhood, colony, or landmark description.",
+          "maxLength": 160
+        },
+        "lat": {
+          "type": "number",
+          "description": "Latitude (-90 to 90)."
+        },
+        "lng": {
+          "type": "number",
+          "description": "Longitude (-180 to 180)."
+        },
+        "reachKm": {
+          "type": "number",
+          "description": "How far the member can travel for programs (1 to 100 km)."
+        },
+        "availability": {
+          "type": "string",
+          "description": "Availability schedule: weekdays, weekends, or both.",
+          "pattern": "^(weekdays|weekends|both)$"
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional public coordination note (e.g., can host small session).",
+          "maxLength": 240
+        },
+        "isShared": {
+          "type": "boolean",
+          "description": "Whether the user consents to share this approximate pin with signed-in members on the city map."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "ISO timestamp when created.",
+          "maxLength": 40
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "ISO timestamp when last updated.",
+          "maxLength": 40
+        }
+      },
+      "required": [
+        "ownerId",
+        "displayName",
+        "role",
+        "locationType",
+        "cityKey",
+        "cityName",
+        "areaLabel",
+        "lat",
+        "lng",
+        "reachKm",
+        "availability",
+        "isShared",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MemberContact": {
+      "title": "Member Contact",
+      "description": "Optional private contact note readable only by the owner and authorized admins.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner.",
+          "maxLength": 128
+        },
+        "cityKey": {
+          "type": "string",
+          "description": "Normalized city slug.",
+          "maxLength": 80,
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "contactPhone": {
+          "type": "string",
+          "description": "Optional phone number or messaging handle.",
+          "maxLength": 40
+        },
+        "contactEmail": {
+          "type": "string",
+          "description": "Optional contact email.",
+          "maxLength": 120
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "ISO timestamp when last updated.",
+          "maxLength": 40
+        }
+      },
+      "required": ["ownerId", "cityKey", "updatedAt"]
+    },
+    "ProgramHotspot": {
+      "title": "Program Hotspot",
+      "description": "Organizer-saved venue or planned public meditation program spot in a city.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the organizer who saved this spot.",
+          "maxLength": 128
+        },
+        "organizerName": {
+          "type": "string",
+          "description": "Display name of the organizer.",
+          "maxLength": 80
+        },
+        "cityKey": {
+          "type": "string",
+          "description": "Normalized lowercase city slug.",
+          "maxLength": 80,
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "cityName": {
+          "type": "string",
+          "description": "City display name.",
+          "maxLength": 80
+        },
+        "title": {
+          "type": "string",
+          "description": "Program or venue spot name.",
+          "maxLength": 120
+        },
+        "spotType": {
+          "type": "string",
+          "description": "Category: park, hall, school, auditorium, temple, square, other.",
+          "pattern": "^(park|hall|school|auditorium|temple|square|other)$"
+        },
+        "addressLabel": {
+          "type": "string",
+          "description": "Area or street description.",
+          "maxLength": 200
+        },
+        "placeId": {
+          "type": "string",
+          "description": "Optional Google Maps Place ID reference.",
+          "maxLength": 200
+        },
+        "lat": {
+          "type": "number",
+          "description": "Latitude (-90 to 90)."
+        },
+        "lng": {
+          "type": "number",
+          "description": "Longitude (-180 to 180)."
+        },
+        "targetRadiusKm": {
+          "type": "number",
+          "description": "Planned outreach radius around this spot (1 to 50 km)."
+        },
+        "capacityEstimate": {
+          "type": "integer",
+          "description": "Estimated attendee capacity (1 to 50000)."
+        },
+        "status": {
+          "type": "string",
+          "description": "Planning status: idea, checking, confirmed, completed.",
+          "pattern": "^(idea|checking|confirmed|completed)$"
+        },
+        "scheduledDate": {
+          "type": "string",
+          "description": "Optional planned date string (YYYY-MM-DD).",
+          "maxLength": 20
+        },
+        "notes": {
+          "type": "string",
+          "description": "Organizer notes on sound system, seating, timing, or permissions.",
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "ISO timestamp when created.",
+          "maxLength": 40
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "ISO timestamp when last updated.",
+          "maxLength": 40
+        }
+      },
+      "required": [
+        "ownerId",
+        "organizerName",
+        "cityKey",
+        "cityName",
+        "title",
+        "spotType",
+        "addressLabel",
+        "lat",
+        "lng",
+        "targetRadiusKm",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+  },
+  "firestore": {
+    "/memberLocations/{locationId}": {
+      "schema": "MemberLocation",
+      "description": "Voluntarily shared Sahaj Yogi, volunteer, and center coordinates per city."
+    },
+    "/memberContacts/{locationId}": {
+      "schema": "MemberContact",
+      "description": "Private optional phone/email contacts keyed by member location ID."
+    },
+    "/programHotspots/{hotspotId}": {
+      "schema": "ProgramHotspot",
+      "description": "Saved public program venues and planned outreach events per city."
+    }
+  }
+}
